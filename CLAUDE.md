@@ -17,8 +17,8 @@ This project follows a gated workflow. **Phase transitions require explicit user
 | Phase | Description | Status |
 |-------|-------------|--------|
 | 1. Exploration | Research APIs, understand requirements, identify constraints | Complete |
-| 2. Design & Architecture | Define system design, data flows, component structure | **Current** |
-| 3. Implementation Planning | Break down into tasks, define order of implementation | Pending |
+| 2. Design & Architecture | Define system design, data flows, component structure | Complete |
+| 3. Implementation Planning | Break down into tasks, define order of implementation | **Current** |
 | 4. Execution | Write code, tests, documentation | Pending |
 | 5. Updates | Iterate, fix bugs, add features | Pending |
 
@@ -31,8 +31,8 @@ This is an MCP (Model Context Protocol) server that integrates with the Frollo F
 | Phase | Document | Status |
 |-------|----------|--------|
 | 1. Exploration | [docs/01-exploration.md](docs/01-exploration.md) | Complete |
-| 2. Design | [docs/02-design.md](docs/02-design.md) | In progress |
-| 3. Planning | docs/03-implementation-plan.md | Not started |
+| 2. Design | [docs/02-design.md](docs/02-design.md) | Complete |
+| 3. Planning | [docs/03-implementation-plan.md](docs/03-implementation-plan.md) | In progress |
 | 4. Execution | (code + inline docs) | Not started |
 | 5. Updates | docs/05-changelog.md | Not started |
 
