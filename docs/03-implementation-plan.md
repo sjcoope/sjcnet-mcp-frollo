@@ -1,7 +1,7 @@
 # Implementation Plan
 
 **Date:** 2026-01-15
-**Status:** In Progress
+**Status:** Complete
 **Phase:** 3 of 5
 
 ---
@@ -49,13 +49,14 @@ Build a minimal proof of concept that validates the Lambda + ChatGPT workflow be
 
 ### Tasks
 
-| # | Task | Details |
-|---|------|---------|
-| 1.1 | Project setup | `pyproject.toml`, src structure, dependencies |
-| 1.2 | Create MCP server | FastMCP with `get_accounts` tool (mock data) |
-| 1.3 | Lambda handler | Wrap FastMCP for Lambda + Streamable HTTP |
-| 1.4 | Deploy to AWS | Lambda function + API Gateway REST API |
-| 1.5 | Test endpoint | Verify MCP protocol works via curl/httpie |
+| # | Task | Details | Status |
+|---|------|---------|--------|
+| 1.1 | Project setup | `pyproject.toml`, src structure, dependencies | ✓ Done |
+| 1.2 | Create MCP server | FastMCP with `get_accounts` tool (mock data) | ✓ Done |
+| 1.3 | Lambda handler | Wrap FastMCP for Lambda + Streamable HTTP | ✓ Done |
+| 1.4 | CDK infrastructure | Lambda + API Gateway via AWS CDK | ✓ Done |
+| 1.5 | Deploy to AWS | `cdk deploy` to target account/region | Pending |
+| 1.6 | Test endpoint | Verify MCP protocol works via curl/httpie | Pending |
 
 ### Deliverables
 
@@ -73,10 +74,16 @@ mcp-frollo/
 │       ├── __init__.py
 │       ├── server.py      # FastMCP server definition
 │       ├── handler.py     # Lambda entry point
+│       ├── models.py      # Pydantic models
 │       └── tools/
 │           └── accounts.py
-├── pyproject.toml
-└── template.yaml          # SAM template (optional)
+├── infra/
+│   ├── app.py             # CDK app entry point
+│   ├── cdk.json           # CDK config
+│   ├── requirements.txt   # CDK dependencies
+│   └── stacks/
+│       └── mcp_stack.py   # Lambda + API Gateway stack
+└── pyproject.toml
 ```
 
 **Dependencies:**
@@ -212,7 +219,6 @@ Items explicitly out of scope for initial implementation:
 
 | Item | Reason | When to Add |
 |------|--------|-------------|
-| Infrastructure as Code | Complexity | After PoC validated |
 | Multi-user support | Not needed for personal use | If requirements change |
 | Local development server | User preference | Never (Lambda-only) |
 | Rate limiting | Low usage expected | If abuse detected |

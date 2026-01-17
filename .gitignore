@@ -26,6 +26,7 @@ htmlcov/
 # Environment
 .env
 .env.local
+.makefile.env
 
 # OS
 .DS_Store
@@ -33,3 +34,5 @@ Thumbs.db
 
 # Project specific
 *.log
+infra/cdk.out/
+src/.cache/
